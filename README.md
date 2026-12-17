@@ -119,6 +119,10 @@ The WebSocket bridge needs `websocat` at `/usr/local/bin/websocat`: the
 `websocat.aarch64-unknown-linux-musl` asset of [v1.14.2](https://github.com/vi/websocat/releases/tag/v1.14.2),
 sha256 `cdd6b0bee24c81c537cb9ef257b433625355e0bbe002235f8df1e70acbd2c1dd`.
 
+The Node services (`mempool-backend.service` and `shrincsnet-mcp.service`) use `/usr/local/bin/node`.
+Keep it on Node.js `>=26.15.1` (or `22.x`/`24.x` LTS); `26.0.0`–`26.15.0` are affected by
+CVE-2026-143945 (`JSON.parse()` memory corruption in V8 14.6).
+
 The Electrum and Esplora server is [mempool/electrs](https://github.com/mempool/electrs), cross-compiled
 for aarch64 (`cargo build --release --target aarch64-unknown-linux-gnu` in a `rust:1.88-bookworm` container with
 `g++-aarch64-linux-gnu`) and installed as `/usr/local/bin/mempool-electrs`. It listens on 127.0.0.1 only:

@@ -4,6 +4,7 @@ After=network.target bitcoind.service mempool-backend.service
 Wants=bitcoind.service
 
 [Service]
+# Requires Node.js >=26.15.1 (or 22.x/24.x LTS); 26.0.0-26.15.0 are affected by CVE-2026-143945.
 ExecStart=/usr/local/bin/node /opt/shrincsnet-mcp/server.mjs
 WorkingDirectory=/opt/shrincsnet-mcp
 Environment=PORT=8090 HOST=127.0.0.1 NODE_ENV=production

@@ -8,6 +8,7 @@ User=mempool
 Group=mempool
 WorkingDirectory=/opt/mempool/backend
 Environment=MEMPOOL_CONFIG_FILE=/etc/mempool/mempool-config.json
+# Requires Node.js >=26.15.1 (or 22.x/24.x LTS); 26.0.0-26.15.0 are affected by CVE-2026-143945.
 ExecStart=/usr/local/bin/node --max-old-space-size=1024 dist/index.js
 Restart=on-failure
 RestartSec=10
